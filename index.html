@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubik Chess</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1f2029; }
+#unity-canvas { width: 100%; height: 100%; display: block; background: #1f2029; }
+#loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ddd; font: 24px sans-serif; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading">Loading... <span id="progress">0%</span></div>
+<script src="Build/RubikChess.loader.js"></script>
+<script>
+createUnityInstance(document.querySelector('#unity-canvas'), {
+  dataUrl: 'Build/RubikChess.data',
+  frameworkUrl: 'Build/RubikChess.framework.js',
+  codeUrl: 'Build/RubikChess.wasm',
+  streamingAssetsUrl: 'StreamingAssets',
+  companyName: 'RubikChess',
+  productName: 'Rubik Chess',
+  productVersion: '0.1',
+  matchWebGLToCanvasSize: true
+}, function (p) {
+  document.querySelector('#progress').textContent = Math.round(p * 100) + '%';
+}).then(function () {
+  document.querySelector('#loading').remove();
+}).catch(function (e) {
+  document.querySelector('#loading').textContent = e;
+});
+</script>
+</body>
+</html>
